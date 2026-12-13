@@ -1,151 +1,81 @@
-/* ============================
-   DESIGN SYSTEM — Wedding Invitation
-   Minang Burgundy & Gold Cream Theme
-   ============================ */
+/* ============================================================
+   DESIGN SYSTEM — Vintage Toile de Jouy Voyage
+   Cream Ivory, French Slate Indigo, Dusty Blush & Warm Gold
+   Digital Wedding Invitation — Hari & Nisa
+   ============================================================ */
 
-/* --- Custom display font: Laraboyok ---
-   Taruh file font di: public/fonts/laraboyok.(woff2|ttf|otf)
-   Kalau file belum ada, otomatis fallback ke Playfair Display. */
-@font-face {
-  font-family: 'Laraboyok';
-  src: url('/fonts/laraboyok.woff2') format('woff2'),
-       url('/fonts/laraboyok.ttf') format('truetype'),
-       url('/fonts/laraboyok.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* --- CSS Custom Properties --- */
 :root {
-  /* Undangan ini selalu tema terang. Keyword `only` mencegah browser
-     (mis. Chrome Auto Dark Theme di Android / dark mode device) membalik
-     atau menggelapkan warnanya, termasuk form input & scrollbar. */
   color-scheme: only light;
 
-  /* ─── Semantic Burgundy / Maroon ─────────────── */
-  --burgundy-primary: #8B1A1A;
-  --burgundy-light: #A53838;
-  --burgundy-deep: #5C0A0A;
-  --burgundy-muted: #B85959;
-  --burgundy-gradient: linear-gradient(135deg, #A53838, #8B1A1A, #5C0A0A);
+  /* ─── Cream & Watercolor Paper Surfaces ─────── */
+  --cream-pure: #fcfaf6;
+  --cream-base: #fbf7f0;
+  --cream-soft: #f5efe4;
+  --cream-blush: #f2e7de;
+  --cream-card: rgba(252, 249, 243, 0.9);
+  --cream-frosted: rgba(252, 249, 243, 0.84);
 
-  /* ─── Semantic Gold ─────────────── */
-  --gold-rich: #C9A547;
-  --gold-warm: #D4B45A;
-  --gold-pale: #E5C76B;
-  --gold-deep: #9C7A2C;
-  --gold-shadow: #7A5E1F;
-  --gold-rich-gradient: linear-gradient(135deg, #E5C76B, #C9A547, #9C7A2C);
-  --gold-rich-gradient-h: linear-gradient(90deg, transparent, #C9A547, #E5C76B, #C9A547, transparent);
+  /* ─── French Slate-Indigo Palette ───────────── */
+  --slate-deep: #2b3346;
+  --slate-primary: #3b445b;
+  --slate-band: #3a4359;
+  --slate-mid: #4e5974;
+  --slate-soft: #6f7c98;
+  --mist-blue: #a8b7ce;
+  --sky-mist: #dce3ee;
 
-  /* ─── Backward-compat aliases (token names tetap, value baru) ─────────────── */
+  /* ─── Champagne Gold & Botanical Accents ────── */
+  --gold-arch: #c7a667;
+  --gold-soft: #dec392;
+  --blush-rose: #c9988b;
+  --amber-bloom: #d88a32;
 
-  /* Primary — alias ke Burgundy */
-  --blue-primary: var(--burgundy-primary);
-  --blue-light: var(--burgundy-light);
-  --blue-dark: var(--burgundy-deep);
-  --blue-muted: var(--burgundy-muted);
-  --blue-gradient: var(--burgundy-gradient);
-  --blue-gradient-h: linear-gradient(90deg, transparent, #A53838, #8B1A1A, #A53838, transparent);
+  /* ─── Text Tokens ───────────────────────────── */
+  --ink-primary: #2d3447;
+  --ink-secondary: #535d73;
+  --ink-muted: #788296;
+  --text-on-slate: #f8f6f2;
+  --text-on-slate-muted: #d6dde9;
 
-  /* Accent — alias ke Gold rich */
-  --gold-accent: var(--gold-rich);
-  --gold-light: var(--gold-pale);
-  --gold-dark: var(--gold-deep);
-  --gold-gradient: var(--gold-rich-gradient);
-  --gold-gradient-h: var(--gold-rich-gradient-h);
+  /* ─── Borders & Shadows ─────────────────────── */
+  --border-slate: rgba(59, 68, 91, 0.42);
+  --border-slate-light: rgba(59, 68, 91, 0.16);
+  --border-gold: rgba(199, 166, 103, 0.82);
+  --shadow-sm: 0 4px 14px rgba(43, 51, 70, 0.1);
+  --shadow-md: 0 12px 30px rgba(43, 51, 70, 0.14);
+  --shadow-lg: 0 18px 44px rgba(43, 51, 70, 0.18);
 
-  /* Decorative strip — burgundy + gold + burgundy band */
-  --navy-primary: var(--burgundy-deep);
-  --navy-dark: #3D0606;
-  --navy-gradient: linear-gradient(90deg, #5C0A0A 0%, #8B1A1A 30%, #C9A547 50%, #8B1A1A 70%, #5C0A0A 100%);
+  /* ─── Semantic States ───────────────────────── */
+  --success: #2a8c62;
+  --success-bg: rgba(42, 140, 98, 0.12);
+  --warning: #b88427;
+  --warning-bg: rgba(184, 132, 39, 0.14);
+  --danger: #bf4b4b;
+  --danger-bg: rgba(191, 75, 75, 0.12);
 
-  /* ─── Neutral / Background — warm parchment cream ─── */
-  --cream: #FDF8F0;
-  --cream-light: #FAF3E4;
-  --ivory: #F7EFD9;
-  --parchment: #F0E5C9;
-  --bg-overlay: rgba(253, 248, 240, 0.92);
-  --bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A547' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  /* ─── Typography ────────────────────────────── */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Alex Brush', 'Great Vibes', 'Edwardian Script ITC', Georgia, serif;
+  --font-script-alt: 'Great Vibes', 'Alex Brush', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* ─── Text Colors — deep warm brown ─── */
-  --text-primary: #3D1F1F;
-  --text-secondary: #6B3838;
-  --text-muted: #8B5A5A;
-  --text-accent: #8B1A1A;
-  --text-gold: #9C7A2C;
-  --text-white: #FFFFFF;
-  --text-cream: #FDF8F0;
+  /* ─── Spacing & Layout ──────────────────────── */
+  --app-max-width: 480px;
+  --container-max-width: 430px;
 
-  /* ─── UI Colors ─── */
-  --border-blue: rgba(139, 26, 26, 0.3);
-  --border-blue-strong: rgba(139, 26, 26, 0.6);
-  --border-burgundy: rgba(139, 26, 26, 0.3);
-  --border-burgundy-strong: rgba(139, 26, 26, 0.6);
-  --border-gold: rgba(201, 165, 71, 0.4);
-  --border-gold-strong: rgba(201, 165, 71, 0.7);
-  --shadow-blue: rgba(139, 26, 26, 0.18);
-  --shadow-burgundy: rgba(139, 26, 26, 0.18);
-  --shadow-gold: rgba(201, 165, 71, 0.18);
-  --backdrop: rgba(60, 10, 10, 0.6);
-  --glass-bg: rgba(253, 248, 240, 0.75);
-  --glass-border: rgba(201, 165, 71, 0.35);
-  --overlay-dark: rgba(60, 10, 10, 0.55);
-  --overlay-dark-strong: rgba(60, 10, 10, 0.75);
+  /* ─── Radii ─────────────────────────────────── */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
 
-  /* ─── Semantic State ─── */
-  --success: #2E7D4F;
-  --success-bg: rgba(46, 125, 79, 0.1);
-  --danger: #B53A3A;
-  --danger-bg: rgba(181, 58, 58, 0.1);
-
-  /* ─── Typography ─── */
-  --font-script: 'Great Vibes', cursive;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Poppins', sans-serif;
-  --font-arabic: 'Amiri', serif;
-  --font-display: 'Laraboyok', 'Playfair Display', serif; /* nama mempelai */
-
-  /* ─── Spacing ─── */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-  --space-4xl: 96px;
-
-  /* ─── Section ─── */
-  --section-padding: 60px 24px;
-  --container-max-width: 480px;
-
-  /* ─── Borders & Radius ─── */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-2xl: 32px;
-  --radius-full: 50%;
-
-  /* ─── Shadows ─── */
-  --shadow-sm: 0 1px 3px rgba(60, 10, 10, 0.08);
-  --shadow-md: 0 4px 12px rgba(60, 10, 10, 0.10);
-  --shadow-lg: 0 8px 24px rgba(60, 10, 10, 0.12);
-  --shadow-xl: 0 12px 40px rgba(60, 10, 10, 0.16);
-  --shadow-blue-md: 0 4px 20px rgba(139, 26, 26, 0.22);
-  --shadow-blue-lg: 0 8px 32px rgba(139, 26, 26, 0.28);
-  --shadow-burgundy-md: 0 4px 20px rgba(139, 26, 26, 0.22);
-  --shadow-burgundy-lg: 0 8px 32px rgba(139, 26, 26, 0.28);
-  --shadow-gold-md: 0 4px 20px rgba(201, 165, 71, 0.25);
-  --shadow-gold-lg: 0 8px 32px rgba(201, 165, 71, 0.30);
-
-  /* ─── Transitions ─── */
+  /* ─── Motion ────────────────────────────────── */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.37, 0, 0.63, 1);
   --transition-fast: 0.2s ease;
-  --transition-normal: 0.3s ease;
-  --transition-slow: 0.6s ease;
-  --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-normal: 0.38s var(--ease-cinematic);
 }
 
 /* --- Reset --- */
@@ -160,15 +90,16 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: #e9e4dc;
 }
 
 body {
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-primary);
-  background: var(--cream);
+  line-height: 1.65;
+  color: var(--ink-primary);
+  background: #e9e4dc;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -186,12 +117,16 @@ button {
   border: none;
   outline: none;
   background: none;
+  color: inherit;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   font-family: var(--font-body);
   font-size: 14px;
   outline: none;
+  color: inherit;
 }
 
 a {
@@ -199,284 +134,210 @@ a {
   color: inherit;
 }
 
-/* --- Typography --- */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--slate-primary);
+  outline-offset: 2px;
+}
+
+/* --- Typography Helpers --- */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
 .font-script {
   font-family: var(--font-script);
   font-weight: 400;
 }
 
-.font-heading {
-  font-family: var(--font-heading);
+.font-script-alt {
+  font-family: var(--font-script-alt);
+  font-weight: 400;
 }
 
-.font-arabic {
-  font-family: var(--font-arabic);
-  direction: rtl;
-  line-height: 2;
-}
-
-/* --- Scroll Reveal Animation Keyframes --- */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideLeft {
-  from {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideRight {
-  from {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes scaleUp {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* --- Scroll Reveal Utility Classes --- */
-.reveal {
-  opacity: 0;
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-}
-
-.reveal.fade-up { transform: translateY(40px); }
-.reveal.fade-up.visible { transform: translateY(0); }
-
-.reveal.fade-down { transform: translateY(-40px); }
-.reveal.fade-down.visible { transform: translateY(0); }
-
-.reveal.fade-in.visible { opacity: 1; }
-
-.reveal.slide-left { transform: translateX(60px); }
-.reveal.slide-left.visible { transform: translateX(0); }
-
-.reveal.slide-right { transform: translateX(-60px); }
-.reveal.slide-right.visible { transform: translateX(0); }
-
-.reveal.scale-up { transform: scale(0.85); }
-.reveal.scale-up.visible { transform: scale(1); }
-
-/* Stagger delays */
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-.reveal-delay-5 { transition-delay: 0.5s; }
-
-/* --- Decorative Elements --- */
-.ornament-divider {
-  width: 200px;
-  height: 1px;
-  background: var(--gold-rich-gradient-h);
-  margin: var(--space-lg) auto;
-  position: relative;
-}
-
-.ornament-divider::before {
-  content: '✦';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--gold-rich);
-  font-size: 14px;
-  background: var(--cream);
-  padding: 0 12px;
-}
-
-.ornament-divider-sm {
-  width: 120px;
-  height: 1px;
-  background: var(--gold-rich-gradient-h);
-  margin: var(--space-md) auto;
-}
-
-/* --- Section Base --- */
-.section {
-  padding: var(--section-padding);
-  position: relative;
-  overflow: hidden;
-}
-
-.section-inner {
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
-}
-
-.section-title {
-  font-family: var(--font-script);
-  font-size: 38px;
-  color: var(--burgundy-primary);
-  text-align: center;
-  margin-bottom: var(--space-lg);
-  text-shadow: 1px 1px 2px rgba(60, 10, 10, 0.08);
-}
-
-/* --- Ornamental Frame --- */
-.ornament-frame {
-  position: relative;
-  padding: var(--space-2xl) var(--space-lg);
-}
-
-.ornament-frame::before,
-.ornament-frame::after {
-  content: '';
-  position: absolute;
-  width: 80px;
-  height: 80px;
-  border: 2px solid var(--gold-rich);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.ornament-frame::before {
-  top: 0;
-  left: 0;
-  border-right: none;
-  border-bottom: none;
-  border-top-left-radius: var(--radius-lg);
-}
-
-.ornament-frame::after {
-  bottom: 0;
-  right: 0;
-  border-left: none;
-  border-top: none;
-  border-bottom-right-radius: var(--radius-lg);
-}
-
-/* --- Decorative Strip (burgundy + gold band) --- */
-.maroon-strip {
-  width: 100%;
-  height: 8px;
-  background: var(--navy-gradient);
-  position: relative;
-  z-index: 3;
-}
-
-/* --- Primary Button (Burgundy + Gold) --- */
-.btn-gold {
+/* --- Signature Slate Pill Button (matching Cover, IG, Maps buttons in video) --- */
+.btn-slate-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-sm);
-  padding: 12px 28px;
-  background: var(--burgundy-gradient);
-  color: var(--text-white);
+  gap: 8px;
+  padding: 11px 26px;
+  background: var(--slate-primary);
+  color: var(--cream-pure);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 500;
-  border: 1px solid var(--gold-rich);
-  border-radius: var(--radius-xl);
-  cursor: pointer;
-  transition: all var(--transition-normal);
-  box-shadow: var(--shadow-burgundy-md);
-  letter-spacing: 0.3px;
+  letter-spacing: 0.6px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 18px rgba(43, 51, 70, 0.24);
+  transition: transform var(--transition-normal), background var(--transition-fast), box-shadow var(--transition-normal);
 }
 
-.btn-gold:hover {
+.btn-slate-pill:hover {
+  background: var(--slate-deep);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-burgundy-lg);
-  border-color: var(--gold-pale);
+  box-shadow: 0 10px 24px rgba(43, 51, 70, 0.3);
 }
 
-.btn-gold:active {
-  transform: translateY(0);
+.btn-slate-pill:active {
+  transform: translateY(0) scale(0.98);
 }
 
-.btn-gold:focus-visible {
-  outline: 2px solid var(--gold-pale);
-  outline-offset: 3px;
+/* --- Soft Frosted Slate Pill (used on dark Slate band for Add to Calendar) --- */
+.btn-slate-frosted {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-on-slate);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform var(--transition-normal), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-slate-frosted:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-slate-frosted:active {
+  transform: scale(0.98);
+}
+
+/* --- Global Keyframes --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes petalSway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.8deg) translateY(-3px);
+  }
+}
+
+@keyframes shipBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.1deg);
+  }
+}
+
+@keyframes moonGlow {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes birdFloatA {
+  0% {
+    transform: translate(0, 0) scale(0.9);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(48px, -68px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes birdFloatB {
+  0% {
+    transform: translate(0, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-38px, -54px) scale(0.65);
+    opacity: 0;
+  }
 }
 
 /* --- Scrollbar --- */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--cream);
+  background: var(--cream-soft);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--burgundy-muted);
+  background: var(--mist-blue);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--burgundy-primary);
+  background: var(--slate-soft);
 }
 
-/* --- Reduced motion preference --- */
+/* --- Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,193 +1,198 @@
-/* ============================
-   CoverPage Styles
-   Minang Burgundy & Gold Cream Theme
-   ============================ */
+/* ============================================================
+   CoverPage — Light Vintage Watercolor & 4-Corner Floral Garland
+   ============================================================ */
 
 .cover {
-  /* Pinned to a centered card column (max-width 500px) — not fullscreen-width */
   position: fixed;
-  top: 0;
-  bottom: 0;
+  inset: 0;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 500px;
+  max-width: var(--app-max-width);
+  min-height: 100dvh;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--cream);
-  border-top: 10px solid var(--burgundy-deep);
-  border-bottom: 10px solid var(--burgundy-deep);
-  animation: fadeIn 1s ease;
+  background: var(--cream-base);
   overflow: hidden;
+  transition: transform 0.9s var(--ease-cinematic), opacity 0.85s ease;
 }
 
-/* Floral frame background — oval card fills the cover */
-.cover-frame {
+.cover.closing {
+  transform: translateX(-50%) translateY(-102%);
+  opacity: 0.96;
+}
+
+.cover-bg-scene {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  animation: fadeIn 1.2s ease;
-}
-
-.cover-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center bottom;
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
 }
 
-/* --- Corner decorations ---
-   Ornamen emas (kiri-atas & kanan-bawah), bunga (kanan-atas & kiri-bawah).
-   Offset negatif besar agar artwork mepet ke ujung sudut (PNG punya
-   ruang transparan di sekitarnya, jadi perlu ditarik keluar ke pojok). */
-.cover-corner {
+.cover-cream-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(252, 249, 243, 0.92) 0%,
+    rgba(252, 249, 243, 0.88) 44%,
+    rgba(244, 240, 234, 0.62) 72%,
+    rgba(218, 226, 238, 0.45) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Faded vintage sailing ship gliding softly behind the button */
+.cover-ship-watermark {
+  position: absolute;
+  bottom: 11%;
+  left: 50%;
+  width: 220px;
+  margin-left: -110px;
+  z-index: 2;
+  opacity: 0.42;
+  pointer-events: none;
+  animation: shipBob 6.5s ease-in-out infinite;
+}
+
+/* Floral Garlands */
+.cover-floral {
   position: absolute;
   pointer-events: none;
-  height: auto;
-  animation: fadeIn 1.6s ease 0.3s both;
-}
-
-/* Ornamen emas */
-.corner-ornamen {
   z-index: 4;
+  filter: drop-shadow(0 6px 14px rgba(43, 51, 70, 0.12));
+}
+
+.cover-floral-tl {
+  top: -18px;
+  left: -18px;
   width: 220px;
+  animation: petalSway 7.5s ease-in-out infinite;
 }
 
-/* Bunga */
-.corner-flower {
+.cover-floral-tr {
+  top: -18px;
+  right: -18px;
+  width: 220px;
+  transform: scaleX(-1);
+  animation: petalSwayMirror 8.2s ease-in-out 0.8s infinite;
+}
+
+@keyframes petalSwayMirror {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: scaleX(-1) rotate(1.8deg) translateY(-3px);
+  }
+}
+
+.cover-floral-bottom {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112%;
+  max-width: none;
   z-index: 5;
-  width: 350px;
-  mix-blend-mode: multiply;
+  pointer-events: none;
+  filter: drop-shadow(0 -4px 12px rgba(43, 51, 70, 0.1));
 }
 
-/* Ornamen — kiri-atas (orientasi asli) & kanan-bawah (mirror) */
-.corner-ornamen.tl { top: -65px; left: -10px; }
-.corner-ornamen.br { bottom: -65px; right: -10px; transform: scale(-1, -1); }
-
-/* Bunga — kiri-bawah (orientasi asli) & kanan-atas (mirror) */
-.corner-flower.bl { bottom: -158px; left: -80px; }
-.corner-flower.tr { top: -158px; right: -80px; transform: scale(-1, -1); }
-
+/* Centered Typography */
 .cover-content {
   position: relative;
+  z-index: 6;
+  width: 100%;
+  padding: 24px 28px 96px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
-  z-index: 10;
-  padding: var(--space-xl);
-  animation: scaleUp 1.2s ease;
+  text-align: center;
+}
+
+.cover-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--slate-primary);
+  margin-bottom: 26px;
+  animation: fadeUp 0.9s var(--ease-cinematic) 0.08s both;
+}
+
+.cover-monogram-bar {
+  width: 1.4px;
+  height: 62px;
+  background: var(--slate-primary);
+  opacity: 0.72;
 }
 
 .cover-label {
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--gold-deep);
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  font-size: 17px;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+  animation: fadeUp 0.9s var(--ease-cinematic) 0.18s both;
 }
 
 .cover-names {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-.cover-name {
-  font-size: 64px;
-  line-height: 1.1;
-  /* Maroon — selaras dengan nama mempelai di dalam undangan (CoupleProfile) */
-  color: var(--burgundy-primary);
-  text-shadow: 1px 2px 3px rgba(60, 10, 10, 0.18);
-}
-
-.cover-ampersand {
-  font-family: var(--font-script);
-  font-size: 42px;
-  color: var(--gold-rich);
-  margin: -8px 0;
-  text-shadow: 1px 1px 2px rgba(156, 122, 44, 0.25);
-}
-
-.cover-date {
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-primary);
-  letter-spacing: 4px;
-  text-transform: uppercase;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: 3px;
+  color: var(--slate-deep);
+  margin-bottom: 34px;
+  animation: fadeUp 0.9s var(--ease-cinematic) 0.28s both;
 }
 
 .cover-guest {
-  margin-top: var(--space-lg);
-  text-align: center;
-  padding: var(--space-md) var(--space-xl);
-  background: rgba(253, 248, 240, 0.55);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-gold);
+  margin-bottom: 22px;
+  animation: fadeUp 0.95s var(--ease-cinematic) 0.38s both;
 }
 
 .cover-guest-label {
-  font-size: 12px;
-  color: var(--gold-deep);
-  letter-spacing: 0.5px;
-  margin-bottom: var(--space-xs);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  margin-bottom: 5px;
 }
 
 .cover-guest-name {
-  font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
-  color: var(--burgundy-primary);
-  word-break: break-word; /* nama panjang tetap rapi, tak meluber dari kartu */
+  color: var(--ink-primary);
+  word-break: break-word;
+  max-width: 320px;
 }
 
-.cover-guest-note {
-  margin-top: var(--space-xs);
-  font-size: 11px;
-  font-style: italic;
-  color: var(--text-secondary);
-  line-height: 1.5;
+.cover-open-btn {
+  padding: 12px 28px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  animation: fadeUp 1s var(--ease-cinematic) 0.48s both;
 }
 
-.cover-btn {
-  margin-top: var(--space-xl);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.cover-btn:hover {
-  animation: none;
-}
-
-/* Close animation */
-.cover.closing {
-  animation: coverSlideUp 0.8s ease forwards;
-}
-
-@keyframes coverSlideUp {
-  to {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-100%);
+@media (max-width: 375px) {
+  .cover-monogram {
+    font-size: 46px;
   }
-}
 
-/* Responsive */
-@media (max-width: 360px) {
-  .cover-name {
-    font-size: 48px;
+  .cover-names {
+    font-size: 25px;
+    letter-spacing: 2.2px;
   }
-  .corner-ornamen {
-    width: 95px;
-  }
-  .corner-flower {
-    width: 135px;
+
+  .cover-floral-tl,
+  .cover-floral-tr {
+    width: 185px;
   }
 }

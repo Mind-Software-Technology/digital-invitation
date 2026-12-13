@@ -1,120 +1,102 @@
-.wishlist {
-  margin-top: var(--space-lg);
-}
-
-.wishlist-count {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--gold-deep);
-  margin-bottom: var(--space-md);
-  letter-spacing: 0.5px;
-}
-
-.wishlist-scroll {
-  max-height: 360px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  padding-right: var(--space-xs);
-}
+/* ============================================================
+   WishList — Light Paper Guest Wall
+   ============================================================ */
 
 .wishlist-empty {
   text-align: center;
-  padding: var(--space-xl) 0;
-  color: var(--text-muted);
-  font-size: 14px;
-  font-style: italic;
+  padding: 18px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--cream-soft);
+  border: 1px solid var(--border-slate-light);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.wishlist-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .wish-card {
-  padding: var(--space-md);
-  background: var(--cream);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-gold);
-  box-shadow: var(--shadow-sm);
-  animation: fadeUp 0.3s ease;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--cream-base);
+  border: 1px solid var(--border-slate-light);
 }
 
 .wish-card-header {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
 .wish-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-full);
-  background: var(--burgundy-gradient);
-  color: var(--cream);
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 600;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(59, 68, 91, 0.12);
+  color: var(--slate-deep);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 2px solid var(--gold-rich);
 }
 
 .wish-card-info {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
 }
 
 .wish-card-name {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--burgundy-primary);
+  color: var(--ink-primary);
+  word-break: break-word;
 }
 
 .wish-badge {
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 10px;
+  font-weight: 600;
   padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  display: inline-block;
-  width: fit-content;
+  border-radius: var(--radius-pill);
 }
 
 .badge-hadir {
   background: var(--success-bg);
-  color: var(--success);
+  color: #1f6b4a;
 }
 
 .badge-tidak {
   background: var(--danger-bg);
-  color: var(--danger);
+  color: #8f3232;
 }
 
 .badge-ragu {
-  background: rgba(201, 165, 71, 0.15);
-  color: var(--gold-deep);
+  background: var(--warning-bg);
+  color: #825c16;
 }
 
 .wish-card-message {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: var(--space-sm);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 4px 0 6px;
+  white-space: pre-line;
+  word-break: break-word;
 }
 
 .wish-card-time {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-/* Scrollbar */
-.wishlist-scroll::-webkit-scrollbar {
-  width: 3px;
-}
-.wishlist-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.wishlist-scroll::-webkit-scrollbar-thumb {
-  background: var(--gold-rich);
-  border-radius: 3px;
+  font-size: 10.5px;
+  color: var(--ink-muted);
 }

@@ -1,0 +1,111 @@
+/* ============================================================
+   SaveTheDate — Solid Slate-Indigo Architectural Countdown Band
+   (Matches 00:36–00:41 of reference video)
+   ============================================================ */
+
+.std-band {
+  position: relative;
+  background: var(--slate-band);
+  color: var(--text-on-slate);
+  padding: 58px 24px 62px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.std-band-inner {
+  max-width: 392px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+}
+
+.std-band.is-visible .std-band-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.std-ship-hero {
+  width: 158px;
+  height: auto;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 8px 16px rgba(15, 22, 36, 0.35));
+  animation: shipBob 6s ease-in-out infinite;
+}
+
+.std-band-title {
+  font-size: 29px;
+  letter-spacing: 3.6px;
+  color: var(--text-on-slate);
+  margin-bottom: 24px;
+}
+
+/* 4 Crisp White Rounded Countdown Cards */
+.std-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.std-countdown-card {
+  background: var(--cream-pure);
+  color: var(--slate-deep);
+  border-radius: var(--radius-sm);
+  padding: 14px 6px 12px;
+  box-shadow: 0 8px 20px rgba(18, 24, 38, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.std-countdown-num {
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--slate-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.std-countdown-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.3px;
+}
+
+.std-expired {
+  font-size: 22px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.12);
+  margin-bottom: 22px;
+}
+
+.std-band-intro {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-on-slate-muted);
+  max-width: 340px;
+  margin-bottom: 22px;
+}
+
+.std-calendar-btn {
+  min-width: 190px;
+}
+
+@media (max-width: 375px) {
+  .std-band-title {
+    font-size: 25px;
+    letter-spacing: 2.6px;
+  }
+
+  .std-countdown-num {
+    font-size: 26px;
+  }
+}

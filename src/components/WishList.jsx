@@ -6,11 +6,19 @@ const ATTENDANCE_LABELS = {
   ragu: { text: 'Masih Ragu', className: 'badge-ragu' },
 };
 
-export default function WishList({ wishes }) {
+export default function WishList({ wishes, loading = false }) {
+  if (loading) {
+    return (
+      <div className="wishlist-empty">
+        <p>Memuat ucapan tamu...</p>
+      </div>
+    );
+  }
+
   if (!wishes || wishes.length === 0) {
     return (
       <div className="wishlist-empty">
-        <p>Belum ada ucapan. Jadilah yang pertama! 💐</p>
+        <p>Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu.</p>
       </div>
     );
   }
@@ -28,14 +36,13 @@ export default function WishList({ wishes }) {
 
   return (
     <div className="wishlist">
-      <p className="wishlist-count">{wishes.length} Ucapan</p>
       <div className="wishlist-scroll">
         {wishes.map((wish) => {
           const badge = ATTENDANCE_LABELS[wish.attendance] || ATTENDANCE_LABELS.ragu;
           return (
-            <div className="wish-card" key={wish.id}>
+            <article className="wish-card" key={wish.id}>
               <div className="wish-card-header">
-                <div className="wish-avatar">
+                <div className="wish-avatar" aria-hidden="true">
                   {wish.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="wish-card-info">
@@ -43,11 +50,9 @@ export default function WishList({ wishes }) {
                   <span className={`wish-badge ${badge.className}`}>{badge.text}</span>
                 </div>
               </div>
-              {wish.message && (
-                <p className="wish-card-message">{wish.message}</p>
-              )}
+              {wish.message && <p className="wish-card-message">{wish.message}</p>}
               <p className="wish-card-time">{formatTime(wish.createdAt)}</p>
-            </div>
+            </article>
           );
         })}
       </div>

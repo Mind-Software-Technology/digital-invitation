@@ -1,0 +1,34 @@
+// ============================================================
+// Kirim Ucapan / RSVP — Firebase Firestore Security Rules
+// Tempel di: Firebase Console > Firestore Database > Rules > Publish
+// ============================================================
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /wishes/{wishId} {
+      // Siapa pun boleh membaca semua ucapan
+      allow read: if true;
+
+      // Siapa pun boleh mengirim ucapan baru dengan validasi ketat
+      allow create: if
+        request.resource.data.keys().hasOnly(['name', 'attendance', 'message', 'createdAt']) &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() >= 1 &&
+        request.resource.data.name.size() <= 100 &&
+        request.resource.data.attendance in ['hadir', 'tidak_hadir', 'ragu'] &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() <= 1000 &&
+        request.resource.data.createdAt == request.time;
+
+      // Tidak ada izin update/delete dari publik agar ucapan orang lain aman.
+      // Pengantin/admin dapat menghapus spam langsung dari Firebase Console.
+      allow update, delete: if false;
+    }
+
+    // Tutup akses koleksi lain secara default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

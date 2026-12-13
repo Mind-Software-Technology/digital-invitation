@@ -1,0 +1,83 @@
+/* ============================================================
+   WithLove — Airy Cream QS Ar-Rum: 21 + Floral Ship Horizon
+   ============================================================ */
+
+.with-love {
+  position: relative;
+  background: var(--cream-pure);
+  padding: 64px 28px 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.with-love-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 356px;
+  margin: 0 auto 22px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+}
+
+.with-love.is-visible .with-love-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.with-love-heading {
+  font-size: 32px;
+  letter-spacing: 5px;
+  color: var(--slate-primary);
+  margin-bottom: 24px;
+}
+
+.with-love-text {
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+  margin-bottom: 22px;
+}
+
+.with-love-source {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  color: var(--slate-primary);
+}
+
+/* Bottom botanical corners + faded ship horizon */
+.with-love-scenery {
+  position: relative;
+  height: 152px;
+  margin: 0 -28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wl-ship {
+  width: 150px;
+  opacity: 0.36;
+  margin-bottom: 18px;
+  animation: shipBob 7s ease-in-out infinite;
+}
+
+.wl-floral {
+  position: absolute;
+  bottom: -8px;
+  width: 148px;
+  filter: drop-shadow(0 4px 10px rgba(43, 51, 70, 0.08));
+}
+
+.wl-floral-left {
+  left: -18px;
+  transform: scaleY(-1);
+}
+
+.wl-floral-right {
+  right: -18px;
+  transform: scale(-1, -1);
+}
