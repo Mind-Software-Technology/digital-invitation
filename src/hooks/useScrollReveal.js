@@ -5,11 +5,16 @@ import { useEffect, useRef, useState } from 'react';
  * Uses IntersectionObserver to detect when an element enters the viewport.
  *
  * @param {Object} options
- * @param {number} options.threshold - Visibility threshold (0-1), default 0.15
+ * @param {number} options.threshold - Visibility threshold (0-1), default 0.12
  * @param {boolean} options.once - If true, animates only once (default true)
+ * @param {string} options.rootMargin - Observer root margin so reveals trigger cleanly in view
  * @returns {{ ref: React.RefObject, isVisible: boolean }}
  */
-export function useScrollReveal({ threshold = 0.15, once = true } = {}) {
+export function useScrollReveal({
+  threshold = 0.12,
+  once = true,
+  rootMargin = '0px 0px -10% 0px',
+} = {}) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -28,13 +33,13 @@ export function useScrollReveal({ threshold = 0.15, once = true } = {}) {
           setIsVisible(false);
         }
       },
-      { threshold }
+      { threshold, rootMargin }
     );
 
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, [threshold, once]);
+  }, [threshold, once, rootMargin]);
 
   return { ref, isVisible };
 }

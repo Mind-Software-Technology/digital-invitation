@@ -47,7 +47,7 @@ export default function WishesSection() {
     isFirebaseConfigured && db ? [] : readLocalWishes()
   );
   const [loading, setLoading] = useState(() => Boolean(isFirebaseConfigured && db));
-  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.05 });
   const { bride, groom } = weddingConfig;
 
   // Realtime listener: Firebase Firestore (terpusat + live update)

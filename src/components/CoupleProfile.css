@@ -25,30 +25,56 @@
   pointer-events: none;
   z-index: 4;
   filter: drop-shadow(0 6px 14px rgba(43, 51, 70, 0.14));
+  opacity: 0;
+  transition:
+    opacity 1.35s ease,
+    transform 1.55s var(--ease-scroll);
 }
 
 .couple-floral-tl {
   top: -18px;
   left: -18px;
   width: 186px;
+  transform: translate(-34px, -26px) scale(0.88);
+  transition-delay: 0.12s;
 }
 
 .couple-floral-tr {
   top: -18px;
   right: -18px;
   width: 186px;
-  transform: scaleX(-1);
+  transform: scaleX(-1) translate(-34px, -26px) scale(0.88);
+  transition-delay: 0.22s;
+}
+
+.couple-voyage.is-visible .couple-floral-tl {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.couple-voyage.is-visible .couple-floral-tr {
+  opacity: 1;
+  transform: scaleX(-1) translate(0, 0) scale(1);
 }
 
 .couple-floral-bottom {
   position: absolute;
   bottom: -14px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(38px) scale(0.94);
   width: 112%;
   max-width: none;
   z-index: 4;
   pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 1.35s ease 0.3s,
+    transform 1.5s var(--ease-scroll) 0.3s;
+}
+
+.couple-voyage.is-visible .couple-floral-bottom {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
 /* Tall Stadium-Arch Translucent Cream Card */
@@ -65,13 +91,15 @@
   overflow: hidden;
   text-align: center;
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.95s var(--ease-cinematic), transform 0.95s var(--ease-cinematic);
+  transform: translateY(42px) scale(0.96);
+  transition:
+    opacity 1.35s var(--ease-scroll),
+    transform 1.4s var(--ease-scroll);
 }
 
 .couple-voyage.is-visible .couple-arch-card {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* Soft faded vintage sailing ship watermarks inside the arch */
@@ -105,6 +133,11 @@
   line-height: 1.2;
   color: var(--slate-deep);
   margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 1.2s var(--ease-scroll) 0.22s,
+    transform 1.25s var(--ease-scroll) 0.22s;
 }
 
 .couple-prayer {
@@ -113,31 +146,43 @@
   color: var(--ink-secondary);
   max-width: 286px;
   margin: 0 auto 36px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.2s var(--ease-scroll) 0.42s,
+    transform 1.25s var(--ease-scroll) 0.42s;
+}
+
+.couple-voyage.is-visible .couple-heading,
+.couple-voyage.is-visible .couple-prayer {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .couple-person {
   display: flex;
   flex-direction: column;
   align-items: center;
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.85s var(--ease-cinematic), transform 0.85s var(--ease-cinematic);
 }
 
 .couple-portrait-medallion {
   margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(28px) scale(0.88);
+  transition:
+    opacity 1.25s var(--ease-scroll) 0.08s,
+    transform 1.35s var(--ease-scroll) 0.08s;
 }
 
-.couple-voyage.is-visible .couple-person--first {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.2s;
-}
-
-.couple-voyage.is-visible .couple-person--second {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.38s;
+.couple-nickname,
+.couple-fullname,
+.couple-lineage,
+.couple-socials {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1.15s var(--ease-scroll),
+    transform 1.2s var(--ease-scroll);
 }
 
 .couple-nickname {
@@ -145,6 +190,7 @@
   line-height: 1.08;
   color: var(--slate-deep);
   margin-bottom: 6px;
+  transition-delay: 0.26s;
 }
 
 .couple-fullname {
@@ -152,6 +198,7 @@
   font-weight: 600;
   color: var(--ink-primary);
   margin-bottom: 8px;
+  transition-delay: 0.4s;
 }
 
 .couple-lineage {
@@ -159,6 +206,7 @@
   line-height: 1.65;
   color: var(--ink-secondary);
   margin-bottom: 16px;
+  transition-delay: 0.54s;
 }
 
 .couple-socials {
@@ -166,6 +214,20 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  transition-delay: 0.68s;
+}
+
+.couple-person.is-visible .couple-portrait-medallion {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.couple-person.is-visible .couple-nickname,
+.couple-person.is-visible .couple-fullname,
+.couple-person.is-visible .couple-lineage,
+.couple-person.is-visible .couple-socials {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .couple-pill-primary {
@@ -211,12 +273,32 @@
   width: 68px;
   height: 1px;
   background: rgba(59, 68, 91, 0.34);
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 1.2s var(--ease-scroll) 0.15s,
+    opacity 1s ease 0.15s;
 }
 
 .couple-amp-glyph {
   font-size: 32px;
   line-height: 1;
   color: var(--slate-primary);
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity 1.1s var(--ease-scroll) 0.08s,
+    transform 1.15s var(--ease-scroll) 0.08s;
+}
+
+.couple-amp-divider.is-visible .couple-amp-line {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.couple-amp-divider.is-visible .couple-amp-glyph {
+  opacity: 1;
+  transform: scale(1);
 }
 
 @media (max-width: 375px) {

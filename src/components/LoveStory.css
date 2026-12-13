@@ -14,12 +14,22 @@
   margin: 0 auto;
 }
 
+.story-eyebrow,
+.story-heading {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.15s var(--ease-scroll),
+    transform 1.2s var(--ease-scroll);
+}
+
 .story-eyebrow {
   text-align: center;
   font-size: 11px;
   letter-spacing: 3.4px;
   color: var(--ink-muted);
   margin-bottom: 4px;
+  transition-delay: 0.08s;
 }
 
 .story-heading {
@@ -28,6 +38,13 @@
   line-height: 1.1;
   color: var(--slate-deep);
   margin-bottom: 26px;
+  transition-delay: 0.24s;
+}
+
+.story-voyage.is-visible .story-eyebrow,
+.story-voyage.is-visible .story-heading {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .story-polaroids {
@@ -47,7 +64,9 @@
   border-radius: 3px;
   box-shadow: 0 12px 26px rgba(43, 51, 70, 0.16);
   opacity: 0;
-  transition: opacity 0.9s var(--ease-cinematic), transform 1s var(--ease-cinematic);
+  transition:
+    opacity 1.3s var(--ease-scroll),
+    transform 1.45s var(--ease-scroll);
 }
 
 .polaroid-frame {
@@ -67,25 +86,26 @@
   left: 10px;
   top: 20px;
   z-index: 2;
-  transform: rotate(-11deg) translateY(20px);
+  transform: rotate(-16deg) translate(-22px, 34px) scale(0.92);
+  transition-delay: 0.25s;
 }
 
 .polaroid--right {
   right: 10px;
   top: 10px;
   z-index: 3;
-  transform: rotate(11deg) translateY(24px);
-  transition-delay: 0.14s;
+  transform: rotate(16deg) translate(22px, 38px) scale(0.92);
+  transition-delay: 0.48s;
 }
 
 .story-voyage.is-visible .polaroid--left {
   opacity: 1;
-  transform: rotate(-6deg) translateY(0);
+  transform: rotate(-6deg) translate(0, 0) scale(1);
 }
 
 .story-voyage.is-visible .polaroid--right {
   opacity: 1;
-  transform: rotate(5deg) translateY(0);
+  transform: rotate(5deg) translate(0, 0) scale(1);
 }
 
 .story-floral-accent {
@@ -94,9 +114,18 @@
   right: -20px;
   width: 106px;
   z-index: 5;
-  transform: scaleX(-1);
+  transform: scaleX(-1) translate(-18px, -16px) scale(0.84);
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(43, 51, 70, 0.14));
+  opacity: 0;
+  transition:
+    opacity 1.25s ease 0.62s,
+    transform 1.4s var(--ease-scroll) 0.62s;
+}
+
+.story-voyage.is-visible .story-floral-accent {
+  opacity: 1;
+  transform: scaleX(-1) translate(0, 0) scale(1);
 }
 
 .story-chapters {
@@ -112,13 +141,15 @@
   border-left: 2.5px solid var(--gold-arch);
   box-shadow: var(--shadow-sm);
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.85s var(--ease-cinematic), transform 0.85s var(--ease-cinematic);
+  transform: translateY(34px) scale(0.97);
+  transition:
+    opacity 1.2s var(--ease-scroll),
+    transform 1.25s var(--ease-scroll);
 }
 
-.story-voyage.is-visible .story-chapter {
+.story-chapter.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .story-chapter-title {

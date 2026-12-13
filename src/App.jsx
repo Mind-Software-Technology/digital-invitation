@@ -35,13 +35,13 @@ function App() {
     if (coverClosing || isOpen) return;
     window.scrollTo({ top: 0, behavior: 'instant' });
     setCoverClosing(true);
-    play();
+    play({ fadeInMs: 1800 });
 
-    // Unmount CoverPage smoothly once its upward curtain slide finishes
+    // Unmount CoverPage smoothly once its slow upward curtain glide finishes
     setTimeout(() => {
       setIsOpen(true);
       setCoverClosing(false);
-    }, 900);
+    }, 1850);
   }, [coverClosing, isOpen, play]);
 
   const voyageStarted = coverClosing || isOpen;
@@ -82,7 +82,7 @@ function App() {
       </main>
 
       {/* Dual Right-Edge White Circular Controls (Menu + Music) */}
-      {voyageStarted && <FloatingControls isPlaying={isPlaying} onToggleMusic={toggle} />}
+      {isOpen && <FloatingControls isPlaying={isPlaying} onToggleMusic={toggle} />}
     </div>
   );
 }

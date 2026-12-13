@@ -29,10 +29,19 @@
   left: 50%;
   width: 210px;
   margin-left: -105px;
-  opacity: 0.4;
+  opacity: 0;
   z-index: 1;
   pointer-events: none;
-  animation: shipBob 6.5s ease-in-out infinite;
+  transform: translateX(-70px);
+  transition:
+    opacity 1.4s ease 0.25s,
+    transform 1.85s var(--ease-scroll) 0.25s;
+}
+
+.closing-voyage.is-visible .closing-ship-bg {
+  opacity: 0.42;
+  transform: translateX(0);
+  animation: shipBob 6.5s ease-in-out 2.1s infinite;
 }
 
 .closing-floral {
@@ -41,28 +50,54 @@
   z-index: 4;
   width: 184px;
   filter: drop-shadow(0 4px 12px rgba(43, 51, 70, 0.14));
+  opacity: 0;
+  transition:
+    opacity 1.35s ease,
+    transform 1.55s var(--ease-scroll);
 }
 
 .closing-floral-tl {
   top: -16px;
   left: -16px;
+  transform: translate(-34px, -26px) scale(0.86);
+  transition-delay: 0.18s;
 }
 
 .closing-floral-tr {
   top: -16px;
   right: -16px;
-  transform: scaleX(-1);
+  transform: scaleX(-1) translate(-34px, -26px) scale(0.86);
+  transition-delay: 0.28s;
+}
+
+.closing-voyage.is-visible .closing-floral-tl {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.closing-voyage.is-visible .closing-floral-tr {
+  opacity: 1;
+  transform: scaleX(-1) translate(0, 0) scale(1);
 }
 
 .closing-floral-bottom {
   position: absolute;
   bottom: -14px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(42px) scale(0.92);
   width: 112%;
   max-width: none;
   z-index: 4;
   pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 1.35s ease 0.36s,
+    transform 1.55s var(--ease-scroll) 0.36s;
+}
+
+.closing-voyage.is-visible .closing-floral-bottom {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
 .closing-oval-card {
@@ -80,13 +115,28 @@
   flex-direction: column;
   align-items: center;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.95s var(--ease-cinematic), transform 0.95s var(--ease-cinematic);
+  transform: translateY(42px) scale(0.94);
+  transition:
+    opacity 1.35s var(--ease-scroll) 0.14s,
+    transform 1.45s var(--ease-scroll) 0.14s;
 }
 
 .closing-voyage.is-visible .closing-oval-card {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+.closing-monogram,
+.closing-message,
+.closing-farewell,
+.closing-regards,
+.closing-names,
+.closing-footer {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1.15s var(--ease-scroll),
+    transform 1.2s var(--ease-scroll);
 }
 
 .closing-monogram {
@@ -97,6 +147,7 @@
   line-height: 1;
   color: var(--slate-primary);
   margin-bottom: 18px;
+  transition-delay: 0.38s;
 }
 
 .closing-monogram-bar {
@@ -112,6 +163,7 @@
   color: var(--ink-secondary);
   max-width: 280px;
   margin-bottom: 14px;
+  transition-delay: 0.54s;
 }
 
 .closing-farewell {
@@ -119,12 +171,14 @@
   font-style: italic;
   color: var(--slate-primary);
   margin-bottom: 18px;
+  transition-delay: 0.7s;
 }
 
 .closing-regards {
   font-size: 12px;
   color: var(--ink-muted);
   margin-bottom: 4px;
+  transition-delay: 0.84s;
 }
 
 .closing-names {
@@ -132,6 +186,7 @@
   line-height: 1.1;
   color: var(--slate-deep);
   margin-bottom: 24px;
+  transition-delay: 0.96s;
 }
 
 .closing-amp {
@@ -149,6 +204,17 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  transition-delay: 1.12s;
+}
+
+.closing-voyage.is-visible .closing-monogram,
+.closing-voyage.is-visible .closing-message,
+.closing-voyage.is-visible .closing-farewell,
+.closing-voyage.is-visible .closing-regards,
+.closing-voyage.is-visible .closing-names,
+.closing-voyage.is-visible .closing-footer {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .closing-brand {
