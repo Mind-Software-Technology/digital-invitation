@@ -66,9 +66,9 @@ export const weddingConfig = {
       dateUpper: '24 DESEMBER 2026',
       dateLabel: 'Kamis, 24 Desember 2026',
       time: '08.00 WIB - Selesai',
-      venue: 'SURAU LADANG',
-      address: 'Surau Ladang, Koto Marapak',
-      mapsUrl: 'https://maps.app.goo.gl/VsSqUHUC8FkpDpUp7?g_st=aw',
+      venue: 'Masjid Nurul Hidayah',
+      address: 'Jl. Raya Koto Marapak, Lambah, Kec. Ampek Angkek, Kabupaten Agam, Sumatera Barat 26191',
+      mapsUrl: 'https://maps.app.goo.gl/JPBqM6WjbWD7GBs66',
     },
     resepsi: {
       title: 'Resepsi',
