@@ -16,12 +16,21 @@
   justify-content: center;
   background: var(--cream-base);
   overflow: hidden;
-  transition: transform 0.9s var(--ease-cinematic), opacity 0.85s ease;
+  will-change: transform, opacity;
+  transition:
+    transform 1.85s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 1.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cover.closing {
-  transform: translateX(-50%) translateY(-102%);
-  opacity: 0.96;
+  transform: translateX(-50%) translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover.closing .cover-content {
+  opacity: 0;
+  transform: translateY(-28px) scale(0.985);
 }
 
 .cover-bg-scene {
@@ -118,6 +127,9 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  transition:
+    transform 1.15s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.95s ease;
 }
 
 .cover-monogram {

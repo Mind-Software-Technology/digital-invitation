@@ -157,8 +157,13 @@ export default function EventDetails() {
         <h3 className="dresscode-heading font-script">Dress Code</h3>
         <p className="dresscode-desc font-serif">{dressCode.label}</p>
         <div className="dresscode-swatches" role="list" aria-label="Palet warna dress code">
-          {dressCode.colors.map((c) => (
-            <div className="dresscode-item" role="listitem" key={c.name}>
+          {dressCode.colors.map((c, idx) => (
+            <div
+              className="dresscode-item"
+              role="listitem"
+              key={c.name}
+              style={{ transitionDelay: `${0.36 + idx * 0.14}s` }}
+            >
               <span
                 className="dresscode-dot"
                 style={{ backgroundColor: c.hex }}

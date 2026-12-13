@@ -15,14 +15,16 @@
   z-index: 3;
   max-width: 356px;
   margin: 0 auto 22px;
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
 }
 
-.with-love.is-visible .with-love-inner {
-  opacity: 1;
-  transform: translateY(0);
+.with-love-heading,
+.with-love-text,
+.with-love-source {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 1.25s var(--ease-scroll),
+    transform 1.3s var(--ease-scroll);
 }
 
 .with-love-heading {
@@ -30,6 +32,7 @@
   letter-spacing: 5px;
   color: var(--slate-primary);
   margin-bottom: 24px;
+  transition-delay: 0.06s;
 }
 
 .with-love-text {
@@ -38,6 +41,7 @@
   line-height: 1.78;
   color: var(--ink-secondary);
   margin-bottom: 22px;
+  transition-delay: 0.28s;
 }
 
 .with-love-source {
@@ -45,6 +49,14 @@
   font-weight: 500;
   letter-spacing: 0.8px;
   color: var(--slate-primary);
+  transition-delay: 0.52s;
+}
+
+.with-love.is-visible .with-love-heading,
+.with-love.is-visible .with-love-text,
+.with-love.is-visible .with-love-source {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Bottom botanical corners + faded ship horizon */
@@ -60,9 +72,18 @@
 
 .wl-ship {
   width: 150px;
-  opacity: 0.36;
+  opacity: 0;
   margin-bottom: 18px;
-  animation: shipBob 7s ease-in-out infinite;
+  transform: translateX(-68px);
+  transition:
+    opacity 1.35s ease 0.45s,
+    transform 1.75s var(--ease-scroll) 0.45s;
+}
+
+.with-love.is-visible .wl-ship {
+  opacity: 0.38;
+  transform: translateX(0);
+  animation: shipBob 7s ease-in-out 2.2s infinite;
 }
 
 .wl-floral {
@@ -70,14 +91,30 @@
   bottom: -8px;
   width: 148px;
   filter: drop-shadow(0 4px 10px rgba(43, 51, 70, 0.08));
+  opacity: 0;
+  transition:
+    opacity 1.3s ease,
+    transform 1.5s var(--ease-scroll);
 }
 
 .wl-floral-left {
   left: -18px;
-  transform: scaleY(-1);
+  transform: translate(-34px, 24px) scale(0.88) scaleY(-1);
+  transition-delay: 0.32s;
 }
 
 .wl-floral-right {
   right: -18px;
-  transform: scale(-1, -1);
+  transform: translate(34px, 24px) scale(0.88) scale(-1, -1);
+  transition-delay: 0.42s;
+}
+
+.with-love.is-visible .wl-floral-left {
+  opacity: 1;
+  transform: translate(0, 0) scale(1) scaleY(-1);
+}
+
+.with-love.is-visible .wl-floral-right {
+  opacity: 1;
+  transform: translate(0, 0) scale(1) scale(-1, -1);
 }

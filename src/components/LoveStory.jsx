@@ -5,8 +5,25 @@ import storyProfile from '../assets/photos/story-profile.webp';
 import floralCorner from '../assets/voyage/floral-garland-corner.webp';
 import './LoveStory.css';
 
+function StoryChapter({ chapter }) {
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.2 });
+
+  return (
+    <article
+      className={`story-chapter ${isVisible ? 'is-visible' : ''}`}
+      ref={ref}
+    >
+      <h3 className="story-chapter-title">
+        <span className="story-heart" aria-hidden="true">♥</span>
+        <span className="font-script">{chapter.title}</span>
+      </h3>
+      <p className="story-chapter-body">{chapter.body}</p>
+    </article>
+  );
+}
+
 export default function LoveStory() {
-  const { ref, isVisible } = useScrollReveal({ threshold: 0.12 });
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
   const { loveStory } = weddingConfig;
 
   return (
@@ -37,18 +54,8 @@ export default function LoveStory() {
         </div>
 
         <div className="story-chapters">
-          {loveStory.map((chapter, idx) => (
-            <article
-              className="story-chapter"
-              key={chapter.title}
-              style={{ transitionDelay: `${0.12 + idx * 0.14}s` }}
-            >
-              <h3 className="story-chapter-title">
-                <span className="story-heart" aria-hidden="true">♥</span>
-                <span className="font-script">{chapter.title}</span>
-              </h3>
-              <p className="story-chapter-body">{chapter.body}</p>
-            </article>
+          {loveStory.map((chapter) => (
+            <StoryChapter key={chapter.title} chapter={chapter} />
           ))}
         </div>
       </div>

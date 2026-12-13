@@ -46,7 +46,10 @@ function SocialRow({ igUrl, igHandle, igAltUrl, igAltHandle, tiktokUrl, tiktokHa
 }
 
 export default function CoupleProfile() {
-  const { ref, isVisible } = useScrollReveal({ threshold: 0.08 });
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.05 });
+  const { ref: groomRef, isVisible: groomVisible } = useScrollReveal({ threshold: 0.16 });
+  const { ref: dividerRef, isVisible: dividerVisible } = useScrollReveal({ threshold: 0.35 });
+  const { ref: brideRef, isVisible: brideVisible } = useScrollReveal({ threshold: 0.16 });
   const { coupleIntro, groom, bride } = weddingConfig;
 
   return (
@@ -74,7 +77,10 @@ export default function CoupleProfile() {
           <p className="couple-prayer">{coupleIntro.prayer}</p>
 
           {/* Groom First — Hari Rahman Hakim */}
-          <article className="couple-person couple-person--first">
+          <article
+            className={`couple-person couple-person--first ${groomVisible ? 'is-visible' : ''}`}
+            ref={groomRef}
+          >
             <FloralPortrait
               src={groomPhoto}
               alt={`Potret ${groom.fullName}`}
@@ -98,14 +104,21 @@ export default function CoupleProfile() {
           </article>
 
           {/* Hairline Ampersand Divider */}
-          <div className="couple-amp-divider" aria-hidden="true">
+          <div
+            className={`couple-amp-divider ${dividerVisible ? 'is-visible' : ''}`}
+            ref={dividerRef}
+            aria-hidden="true"
+          >
             <span className="couple-amp-line" />
             <span className="couple-amp-glyph font-display">&amp;</span>
             <span className="couple-amp-line" />
           </div>
 
           {/* Bride Second — Nurul Nisa Afrianti */}
-          <article className="couple-person couple-person--second">
+          <article
+            className={`couple-person couple-person--second ${brideVisible ? 'is-visible' : ''}`}
+            ref={brideRef}
+          >
             <FloralPortrait
               src={bridePhoto}
               alt={`Potret ${bride.fullName}`}

@@ -25,8 +25,17 @@ const GALLERY_PHOTOS = [
   { src: galleryOutdoor2, alt: 'Potret outdoor Hari dan Nisa 2' },
 ];
 
+function GalleryBand({ className, children }) {
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.15 });
+  return (
+    <div className={`gallery-band ${className} ${isVisible ? 'is-visible' : ''}`} ref={ref}>
+      {children}
+    </div>
+  );
+}
+
 export default function Gallery() {
-  const { ref, isVisible } = useScrollReveal({ threshold: 0.08 });
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.05 });
   const [activeIndex, setActiveIndex] = useState(null);
 
   const close = useCallback(() => setActiveIndex(null), []);
@@ -60,54 +69,54 @@ export default function Gallery() {
 
         <div className="gallery-collage">
           {/* Band 1: Left stacked 2 + Right tall hero */}
-          <div className="gallery-band gallery-band--right-tall">
+          <GalleryBand className="gallery-band--right-tall">
             <div className="gallery-stack">
-              <button type="button" className="gallery-tile" onClick={() => setActiveIndex(0)} aria-label={`Perbesar ${GALLERY_PHOTOS[0].alt}`}>
+              <button type="button" className="gallery-tile gallery-tile--stagger-1" onClick={() => setActiveIndex(0)} aria-label={`Perbesar ${GALLERY_PHOTOS[0].alt}`}>
                 <img src={GALLERY_PHOTOS[0].src} alt={GALLERY_PHOTOS[0].alt} loading="lazy" />
               </button>
-              <button type="button" className="gallery-tile" onClick={() => setActiveIndex(1)} aria-label={`Perbesar ${GALLERY_PHOTOS[1].alt}`}>
+              <button type="button" className="gallery-tile gallery-tile--stagger-2" onClick={() => setActiveIndex(1)} aria-label={`Perbesar ${GALLERY_PHOTOS[1].alt}`}>
                 <img src={GALLERY_PHOTOS[1].src} alt={GALLERY_PHOTOS[1].alt} loading="lazy" />
               </button>
             </div>
-            <button type="button" className="gallery-tile gallery-tile--tall" onClick={() => setActiveIndex(2)} aria-label={`Perbesar ${GALLERY_PHOTOS[2].alt}`}>
+            <button type="button" className="gallery-tile gallery-tile--tall gallery-tile--stagger-3" onClick={() => setActiveIndex(2)} aria-label={`Perbesar ${GALLERY_PHOTOS[2].alt}`}>
               <img src={GALLERY_PHOTOS[2].src} alt={GALLERY_PHOTOS[2].alt} loading="lazy" />
             </button>
-          </div>
+          </GalleryBand>
 
           {/* Band 2: Left tall hero + Right stacked 2 */}
-          <div className="gallery-band gallery-band--left-tall">
-            <button type="button" className="gallery-tile gallery-tile--tall" onClick={() => setActiveIndex(3)} aria-label={`Perbesar ${GALLERY_PHOTOS[3].alt}`}>
+          <GalleryBand className="gallery-band--left-tall">
+            <button type="button" className="gallery-tile gallery-tile--tall gallery-tile--stagger-1" onClick={() => setActiveIndex(3)} aria-label={`Perbesar ${GALLERY_PHOTOS[3].alt}`}>
               <img src={GALLERY_PHOTOS[3].src} alt={GALLERY_PHOTOS[3].alt} loading="lazy" />
             </button>
             <div className="gallery-stack">
-              <button type="button" className="gallery-tile" onClick={() => setActiveIndex(4)} aria-label={`Perbesar ${GALLERY_PHOTOS[4].alt}`}>
+              <button type="button" className="gallery-tile gallery-tile--stagger-2" onClick={() => setActiveIndex(4)} aria-label={`Perbesar ${GALLERY_PHOTOS[4].alt}`}>
                 <img src={GALLERY_PHOTOS[4].src} alt={GALLERY_PHOTOS[4].alt} loading="lazy" />
               </button>
-              <button type="button" className="gallery-tile" onClick={() => setActiveIndex(5)} aria-label={`Perbesar ${GALLERY_PHOTOS[5].alt}`}>
+              <button type="button" className="gallery-tile gallery-tile--stagger-3" onClick={() => setActiveIndex(5)} aria-label={`Perbesar ${GALLERY_PHOTOS[5].alt}`}>
                 <img src={GALLERY_PHOTOS[5].src} alt={GALLERY_PHOTOS[5].alt} loading="lazy" />
               </button>
             </div>
-          </div>
+          </GalleryBand>
 
           {/* Band 3: Studio duo row */}
-          <div className="gallery-band gallery-band--duo">
-            <button type="button" className="gallery-tile gallery-tile--duo" onClick={() => setActiveIndex(6)} aria-label={`Perbesar ${GALLERY_PHOTOS[6].alt}`}>
+          <GalleryBand className="gallery-band--duo">
+            <button type="button" className="gallery-tile gallery-tile--duo gallery-tile--stagger-1" onClick={() => setActiveIndex(6)} aria-label={`Perbesar ${GALLERY_PHOTOS[6].alt}`}>
               <img src={GALLERY_PHOTOS[6].src} alt={GALLERY_PHOTOS[6].alt} loading="lazy" />
             </button>
-            <button type="button" className="gallery-tile gallery-tile--duo" onClick={() => setActiveIndex(7)} aria-label={`Perbesar ${GALLERY_PHOTOS[7].alt}`}>
+            <button type="button" className="gallery-tile gallery-tile--duo gallery-tile--stagger-2" onClick={() => setActiveIndex(7)} aria-label={`Perbesar ${GALLERY_PHOTOS[7].alt}`}>
               <img src={GALLERY_PHOTOS[7].src} alt={GALLERY_PHOTOS[7].alt} loading="lazy" />
             </button>
-          </div>
+          </GalleryBand>
 
           {/* Band 4: Outdoor mountain couple duo row */}
-          <div className="gallery-band gallery-band--duo">
-            <button type="button" className="gallery-tile gallery-tile--outdoor" onClick={() => setActiveIndex(8)} aria-label={`Perbesar ${GALLERY_PHOTOS[8].alt}`}>
+          <GalleryBand className="gallery-band--duo">
+            <button type="button" className="gallery-tile gallery-tile--outdoor gallery-tile--stagger-1" onClick={() => setActiveIndex(8)} aria-label={`Perbesar ${GALLERY_PHOTOS[8].alt}`}>
               <img src={GALLERY_PHOTOS[8].src} alt={GALLERY_PHOTOS[8].alt} loading="lazy" />
             </button>
-            <button type="button" className="gallery-tile gallery-tile--outdoor" onClick={() => setActiveIndex(9)} aria-label={`Perbesar ${GALLERY_PHOTOS[9].alt}`}>
+            <button type="button" className="gallery-tile gallery-tile--outdoor gallery-tile--stagger-2" onClick={() => setActiveIndex(9)} aria-label={`Perbesar ${GALLERY_PHOTOS[9].alt}`}>
               <img src={GALLERY_PHOTOS[9].src} alt={GALLERY_PHOTOS[9].alt} loading="lazy" />
             </button>
-          </div>
+          </GalleryBand>
         </div>
       </div>
 
