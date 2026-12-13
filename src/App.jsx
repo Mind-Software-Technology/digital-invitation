@@ -1,19 +1,20 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { weddingConfig } from './data/weddingConfig';
 import { useAudioPlayer } from './hooks/useAudioPlayer';
 
-// Components
+// Components — Vintage Toile de Jouy Voyage Flow
 import CoverPage from './components/CoverPage';
-import OpeningDoa from './components/OpeningDoa';
+import HeroVoyage from './components/HeroVoyage';
+import WithLove from './components/WithLove';
 import CoupleProfile from './components/CoupleProfile';
+import SaveTheDate from './components/SaveTheDate';
 import EventDetails from './components/EventDetails';
-import CountdownTimer from './components/CountdownTimer';
-import LocationMap from './components/LocationMap';
+import LoveStory from './components/LoveStory';
+import Gallery from './components/Gallery';
 import WeddingGift from './components/WeddingGift';
-
 import WishesSection from './components/WishesSection';
 import ClosingSection from './components/ClosingSection';
-import AudioPlayer from './components/AudioPlayer';
+import FloatingControls from './components/FloatingControls';
 
 import './App.css';
 
@@ -22,44 +23,66 @@ function App() {
   const [coverClosing, setCoverClosing] = useState(false);
   const { isPlaying, toggle, play } = useAudioPlayer(weddingConfig.music.src);
 
-  const handleOpen = useCallback(() => {
-    setCoverClosing(true);
-    play(); // Start background music
+  // Lock page scroll while cover is closed so HeroVoyage sits cleanly behind it
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
-    // Wait for cover animation to finish, then remove it
+  const handleOpen = useCallback(() => {
+    if (coverClosing || isOpen) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setCoverClosing(true);
+    play();
+
+    // Unmount CoverPage smoothly once its upward curtain slide finishes
     setTimeout(() => {
       setIsOpen(true);
       setCoverClosing(false);
-    }, 800);
-  }, [play]);
+    }, 900);
+  }, [coverClosing, isOpen, play]);
+
+  const voyageStarted = coverClosing || isOpen;
 
   return (
     <div className="app">
-      {/* Cover Page — shown until user clicks "Buka Undangan" */}
-      {!isOpen && (
-        <CoverPage
-          onOpen={handleOpen}
-          isClosing={coverClosing}
-        />
-      )}
+      {/* Scene 0: Light Floral Watercolor Cover (slides upward revealing the voyage underneath) */}
+      {!isOpen && <CoverPage onOpen={handleOpen} isClosing={coverClosing} />}
 
-      {/* Main Invitation Content */}
-      <div className={`invitation-content ${!isOpen ? 'hidden' : ''}`}>
-        <OpeningDoa />
-        <CoupleProfile />
-        <EventDetails />
-        <CountdownTimer />
-        <LocationMap />
-        <WeddingGift />
+      {/* Main Invitation Content — HeroVoyage stays mounted behind Cover so reveal has zero gap */}
+      <main className={`invitation-content ${!isOpen ? 'is-locked' : ''}`}>
+        {/* Scene 1: Choreographed Opening (Parting Canopy -> Trees In -> Birds -> Sailing Ship -> Frosted Oval -> Names & Resepsi Date) */}
+        <HeroVoyage isActive={voyageStarted} />
 
-        <WishesSection />
-        <ClosingSection />
-      </div>
+        {/* Remaining sections mount once cover opens to keep initial render crisp */}
+        {isOpen && (
+          <>
+            {/* Scene 2: WITH LOVE — QS Ar-Rum: 21 */}
+            <WithLove />
 
-      {/* Floating Audio Player — always visible after opening */}
-      {isOpen && (
-        <AudioPlayer isPlaying={isPlaying} onToggle={toggle} />
-      )}
+            {/* Scene 3: We Are Getting Married! Tall Toile Arch */}
+            <CoupleProfile />
+
+            {/* Scene 4: Solid Slate-Indigo SAVE THE DATE + Countdown + Calendar */}
+            <SaveTheDate />
+
+            {/* Scene 5: Gold-Trimmed Akad Nikah & Resepsi Arches + Dress Code */}
+            <EventDetails />
+
+            {/* Scene 6–10: Harmonized Continuation Sections */}
+            <WeddingGift />
+            <WishesSection />
+            <LoveStory />
+            <Gallery />
+            <ClosingSection />
+          </>
+        )}
+      </main>
+
+      {/* Dual Right-Edge White Circular Controls (Menu + Music) */}
+      {voyageStarted && <FloatingControls isPlaying={isPlaying} onToggleMusic={toggle} />}
     </div>
   );
 }

@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 
-# Environment (kredensial Supabase) — jangan commit
+# Environment (kredensial Firebase) — jangan commit
 .env
 .env.*
 !.env.example

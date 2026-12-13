@@ -1,135 +1,189 @@
-.closing-section {
-  padding: 0;
-  background: var(--cream);
-}
+/* ============================================================
+   ClosingSection — Full-Circle Mountain Voyage & Frosted Oval
+   ============================================================ */
 
-.closing-inner {
+.closing-voyage {
   position: relative;
-  padding: var(--space-3xl) var(--space-lg);
-  z-index: 2;
-}
-
-.closing-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-md);
-}
-
-.closing-message {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.8;
-  max-width: 360px;
-  font-style: italic;
-}
-
-.closing-regards {
-  font-size: 15px;
-  font-weight: 500;
-  font-style: italic;
-  color: var(--text-primary);
-  margin-top: var(--space-md);
-}
-
-.closing-names {
-  font-size: 42px;
-  color: var(--burgundy-primary);
-  text-shadow: 1px 2px 3px rgba(60, 10, 10, 0.15);
-}
-
-.closing-branding {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--gold-deep);
-  letter-spacing: 0.5px;
-}
-
-.closing-social {
-  display: flex;
-  gap: var(--space-md);
-  margin: var(--space-md) 0;
-}
-
-.social-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-full);
+  padding: 74px 20px 104px;
+  overflow: hidden;
+  background: #e6dfd6;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--burgundy-primary);
-  background: var(--cream);
-  transition: all var(--transition-normal);
-  border: 1px solid var(--border-gold);
 }
 
-.social-icon:hover {
-  color: var(--cream);
-  background: var(--burgundy-primary);
-  border-color: var(--gold-rich);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-burgundy-md);
+.closing-mountains-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
 }
 
-.closing-brand-logo {
+.closing-ship-bg {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 210px;
+  margin-left: -105px;
+  opacity: 0.4;
+  z-index: 1;
+  pointer-events: none;
+  animation: shipBob 6.5s ease-in-out infinite;
+}
+
+.closing-floral {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  width: 184px;
+  filter: drop-shadow(0 4px 12px rgba(43, 51, 70, 0.14));
+}
+
+.closing-floral-tl {
+  top: -16px;
+  left: -16px;
+}
+
+.closing-floral-tr {
+  top: -16px;
+  right: -16px;
+  transform: scaleX(-1);
+}
+
+.closing-floral-bottom {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112%;
+  max-width: none;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.closing-oval-card {
+  position: relative;
+  z-index: 3;
+  width: 90%;
+  max-width: 376px;
+  padding: 64px 28px 54px;
+  border-radius: 50% / 28%;
+  background: rgba(252, 249, 243, 0.9);
+  border: 1.6px solid var(--gold-arch);
+  box-shadow: var(--shadow-lg), inset 0 0 0 5px rgba(252, 249, 243, 0.55);
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: var(--space-md);
-}
-
-.brand-b {
-  font-family: var(--font-heading);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--burgundy-primary);
-}
-
-.brand-sub {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 4px;
-  color: var(--gold-deep);
-  text-transform: uppercase;
-}
-
-.closing-music {
-  margin-top: var(--space-lg);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--border-gold);
-}
-
-.music-label {
-  font-size: 12px;
-  color: var(--gold-deep);
-  margin-bottom: 2px;
-}
-
-.music-title {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-/* Reveal */
-.closing-section .closing-content > * {
   opacity: 0;
-  transform: translateY(15px);
-  transition: all 0.5s ease;
+  transform: translateY(24px);
+  transition: opacity 0.95s var(--ease-cinematic), transform 0.95s var(--ease-cinematic);
 }
 
-.closing-section.revealed .closing-content > * {
+.closing-voyage.is-visible .closing-oval-card {
   opacity: 1;
   transform: translateY(0);
 }
 
-.closing-section.revealed .closing-content > *:nth-child(1) { transition-delay: 0.1s; }
-.closing-section.revealed .closing-content > *:nth-child(2) { transition-delay: 0.2s; }
-.closing-section.revealed .closing-content > *:nth-child(3) { transition-delay: 0.3s; }
-.closing-section.revealed .closing-content > *:nth-child(4) { transition-delay: 0.4s; }
-.closing-section.revealed .closing-content > *:nth-child(5) { transition-delay: 0.5s; }
-.closing-section.revealed .closing-content > *:nth-child(6) { transition-delay: 0.6s; }
-.closing-section.revealed .closing-content > *:nth-child(7) { transition-delay: 0.7s; }
-.closing-section.revealed .closing-content > *:nth-child(8) { transition-delay: 0.8s; }
+.closing-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--slate-primary);
+  margin-bottom: 18px;
+}
+
+.closing-monogram-bar {
+  width: 1.2px;
+  height: 36px;
+  background: var(--slate-primary);
+  opacity: 0.65;
+}
+
+.closing-message {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 280px;
+  margin-bottom: 14px;
+}
+
+.closing-farewell {
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--slate-primary);
+  margin-bottom: 18px;
+}
+
+.closing-regards {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.closing-names {
+  font-size: 46px;
+  line-height: 1.1;
+  color: var(--slate-deep);
+  margin-bottom: 24px;
+}
+
+.closing-amp {
+  font-size: 26px;
+  font-style: italic;
+  color: var(--slate-soft);
+  margin: 0 2px;
+}
+
+.closing-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-slate-light);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.closing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(59, 68, 91, 0.08);
+}
+
+.closing-brand-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--slate-deep);
+}
+
+.closing-brand-name {
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+}
+
+.closing-music {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  max-width: 250px;
+}
+
+@media (max-width: 375px) {
+  .closing-oval-card {
+    padding: 54px 20px 44px;
+  }
+
+  .closing-names {
+    font-size: 40px;
+  }
+}

@@ -1,0 +1,194 @@
+/* ============================================================
+   Gallery — Cream & Gold-Bordered Editorial Collage + Lightbox
+   ============================================================ */
+
+.gallery-voyage {
+  background: var(--cream-soft);
+  padding: 54px 20px 64px;
+}
+
+.gallery-voyage-inner {
+  max-width: 404px;
+  margin: 0 auto;
+}
+
+.gallery-eyebrow {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3.4px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.gallery-heading {
+  text-align: center;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--slate-deep);
+  margin-bottom: 24px;
+}
+
+.gallery-collage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1.5px solid rgba(199, 166, 103, 0.7);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+}
+
+.gallery-voyage.is-visible .gallery-collage {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-band {
+  display: grid;
+  gap: 8px;
+}
+
+.gallery-band--right-tall {
+  grid-template-columns: 0.86fr 1.14fr;
+}
+
+.gallery-band--left-tall {
+  grid-template-columns: 1.14fr 0.86fr;
+}
+
+.gallery-band--duo {
+  grid-template-columns: 1fr 1fr;
+}
+
+.gallery-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gallery-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--slate-deep);
+  aspect-ratio: 4 / 4.4;
+}
+
+.gallery-tile--tall {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 280px;
+}
+
+.gallery-tile--duo {
+  aspect-ratio: 4 / 3.4;
+}
+
+.gallery-tile--duo:first-child img {
+  object-position: center 46%;
+}
+
+.gallery-tile--outdoor {
+  aspect-ratio: 3 / 3.9;
+}
+
+.gallery-tile--outdoor img {
+  object-position: center 62%;
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.65s var(--ease-cinematic);
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.05);
+}
+
+/* Lightbox Modal */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(34, 42, 62, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.22s ease;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox-img {
+  max-height: 75dvh;
+  width: auto;
+  max-width: 100%;
+  border-radius: var(--radius-xs);
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lightbox-nav {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-counter {
+  font-size: 12.5px;
+  color: #e6ecf5;
+  font-variant-numeric: tabular-nums;
+}

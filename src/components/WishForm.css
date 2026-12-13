@@ -1,77 +1,137 @@
+/* ============================================================
+   WishForm — Light Cream & Slate RSVP Tiles & Form Inputs
+   ============================================================ */
+
 .wish-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  margin: var(--space-lg) 0;
+  gap: 13px;
+}
+
+.rsvp-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.rsvp-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--cream-soft);
+  border: 1px solid var(--border-slate-light);
+  color: var(--ink-secondary);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+}
+
+.rsvp-tile:hover {
+  border-color: var(--border-slate);
+}
+
+.rsvp-tile:active {
+  transform: scale(0.97);
+}
+
+.rsvp-tile--hadir.is-selected {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: #1f6b4a;
+}
+
+.rsvp-tile--tidak_hadir.is-selected {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: #8f3232;
+}
+
+.rsvp-tile--ragu.is-selected {
+  background: var(--warning-bg);
+  border-color: var(--warning);
+  color: #825c16;
+}
+
+.rsvp-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rsvp-tile-label {
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .wish-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: 4px;
 }
 
 .wish-label {
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 500;
-  color: var(--burgundy-primary);
-  letter-spacing: 0.3px;
+  color: var(--slate-primary);
 }
 
 .wish-input,
-.wish-select,
 .wish-textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
-  background: var(--cream);
-  font-size: 14px;
-  color: var(--text-primary);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.wish-input:focus,
-.wish-select:focus,
-.wish-textarea:focus {
-  border-color: var(--gold-rich);
-  box-shadow: 0 0 0 3px rgba(201, 165, 71, 0.15);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--cream-base);
+  border: 1px solid var(--border-slate-light);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 
 .wish-input::placeholder,
 .wish-textarea::placeholder {
-  color: var(--text-muted);
+  color: var(--ink-muted);
 }
 
-.wish-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239C7A2C' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  padding-right: 36px;
-  cursor: pointer;
+.wish-input:focus,
+.wish-textarea:focus {
+  border-color: var(--slate-primary);
+  background: #ffffff;
 }
 
 .wish-textarea {
   resize: vertical;
-  min-height: 80px;
+  min-height: 78px;
 }
 
 .wish-submit-btn {
   width: 100%;
-  padding: 14px;
-  font-size: 15px;
-  margin-top: var(--space-sm);
+  margin-top: 2px;
+  padding: 12px 20px;
 }
 
-.wish-success {
+.wish-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.wish-feedback {
+  font-size: 12px;
   text-align: center;
-  font-size: 14px;
-  color: var(--success);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  animation: fadeIn 0.25s ease;
+}
+
+.wish-feedback--success {
   background: var(--success-bg);
-  border: 1px solid rgba(46, 125, 79, 0.3);
-  border-radius: var(--radius-md);
-  font-weight: 500;
-  animation: fadeIn 0.3s ease;
-  padding: var(--space-sm) var(--space-md);
+  color: #1f6b4a;
+  border: 1px solid rgba(42, 140, 98, 0.35);
+}
+
+.wish-feedback--error {
+  background: var(--danger-bg);
+  color: #8f3232;
+  border: 1px solid rgba(191, 75, 75, 0.35);
 }

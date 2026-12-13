@@ -1,228 +1,45 @@
-/* ============================
-   App Layout — Wedding Invitation
-   Minang Burgundy & Gold Cream Theme
-   ============================ */
+/* ============================================================
+   App Layout — Vintage Toile de Jouy Voyage Invitation
+   ============================================================ */
 
-/* --- Main App Container --- */
 .app {
   width: 100%;
-  max-width: 500px;
+  max-width: var(--app-max-width);
   margin: 0 auto;
-  min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
-  background: var(--cream);
-  overflow: hidden;
+  background: var(--cream-base);
+  overflow-x: clip;
 }
 
-/* Background texture overlay */
-.app::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--bg-pattern);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* --- Invitation Content (hidden behind cover) --- */
 .invitation-content {
   position: relative;
   z-index: 1;
 }
 
-.invitation-content.hidden {
-  display: none;
+.invitation-content.is-locked {
+  height: 100dvh;
+  overflow: hidden;
 }
 
-/* --- Floral Frame Decoration on every section --- */
-.invitation-content > .section {
-  position: relative;
-  background-color: var(--cream);
-}
-
-.invitation-content > .section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url('./assets/framebackground.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* --- Section background variations --- */
-.section-cream {
-  background: var(--cream-light);
-}
-
-.section-ivory {
-  background: var(--ivory);
-}
-
-/* --- Ornamental Corner Decorations (gold) --- */
-.corner-decor {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.corner-decor::before,
-.corner-decor::after {
-  content: '';
-  position: absolute;
-}
-
-/* Gold corner flourish */
-.corner-tl { top: 0; left: 0; }
-.corner-tl::before {
-  top: 8px;
-  left: 8px;
-  width: 50px;
-  height: 50px;
-  border-top: 2px solid var(--gold-rich);
-  border-left: 2px solid var(--gold-rich);
-  border-top-left-radius: 18px;
-  opacity: 0.7;
-}
-.corner-tl::after {
-  top: 16px;
-  left: 16px;
-  width: 30px;
-  height: 30px;
-  border-top: 1px solid var(--gold-pale);
-  border-left: 1px solid var(--gold-pale);
-  border-top-left-radius: 10px;
-  opacity: 0.5;
-}
-
-.corner-tr { top: 0; right: 0; }
-.corner-tr::before {
-  top: 8px;
-  right: 8px;
-  width: 50px;
-  height: 50px;
-  border-top: 2px solid var(--gold-rich);
-  border-right: 2px solid var(--gold-rich);
-  border-top-right-radius: 18px;
-  opacity: 0.7;
-}
-.corner-tr::after {
-  top: 16px;
-  right: 16px;
-  width: 30px;
-  height: 30px;
-  border-top: 1px solid var(--gold-pale);
-  border-right: 1px solid var(--gold-pale);
-  border-top-right-radius: 10px;
-  opacity: 0.5;
-}
-
-.corner-bl { bottom: 0; left: 0; }
-.corner-bl::before {
-  bottom: 8px;
-  left: 8px;
-  width: 50px;
-  height: 50px;
-  border-bottom: 2px solid var(--gold-rich);
-  border-left: 2px solid var(--gold-rich);
-  border-bottom-left-radius: 18px;
-  opacity: 0.7;
-}
-.corner-bl::after {
-  bottom: 16px;
-  left: 16px;
-  width: 30px;
-  height: 30px;
-  border-bottom: 1px solid var(--gold-pale);
-  border-left: 1px solid var(--gold-pale);
-  border-bottom-left-radius: 10px;
-  opacity: 0.5;
-}
-
-.corner-br { bottom: 0; right: 0; }
-.corner-br::before {
-  bottom: 8px;
-  right: 8px;
-  width: 50px;
-  height: 50px;
-  border-bottom: 2px solid var(--gold-rich);
-  border-right: 2px solid var(--gold-rich);
-  border-bottom-right-radius: 18px;
-  opacity: 0.7;
-}
-.corner-br::after {
-  bottom: 16px;
-  right: 16px;
-  width: 30px;
-  height: 30px;
-  border-bottom: 1px solid var(--gold-pale);
-  border-right: 1px solid var(--gold-pale);
-  border-bottom-right-radius: 10px;
-  opacity: 0.5;
-}
-
-/* --- Floral Image Decorations (legacy classes — disabled, frame ditangani section ::before) --- */
-.floral-decor {
-  display: none;
-}
-
-/* --- Oval Frame Background --- */
-.oval-frame {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--space-3xl) var(--space-xl);
-}
-
-.oval-frame::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 85%;
-  height: 80%;
-  border: 2px solid var(--border-gold);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-/* --- Responsive Desktop Wrapper --- */
+/* Desktop framing */
 @media (min-width: 501px) {
   .app {
-    box-shadow: var(--shadow-xl);
+    box-shadow: 0 12px 54px rgba(43, 51, 70, 0.18), 0 0 0 1px rgba(59, 68, 91, 0.08);
   }
 }
 
 @media (min-width: 768px) {
   body {
-    background: linear-gradient(135deg, #2A0808 0%, #5C0A0A 50%, #2A0808 100%);
+    background: linear-gradient(135deg, #eae5dd 0%, #dcd6cb 50%, #e6e0d6 100%);
     background-attachment: fixed;
     display: flex;
     justify-content: center;
   }
 
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: var(--bg-pattern);
-    background-repeat: repeat;
-    opacity: 0.6;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .app {
-    position: relative;
-    z-index: 1;
+  #root {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
 }
